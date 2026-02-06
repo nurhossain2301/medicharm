@@ -1,0 +1,59 @@
+seed: 1234
+data:
+  data_root: respiration/data/
+  loader: SLURP
+  label_category: composite
+  window_len: 120
+  target_fs: 100
+training:
+  batch_size: 16
+  max_epoch: 25
+  save_dir: respiration/model_using_postcce/saved_models
+  t: 2
+  model_name: ts_mamba_sbir
+
+stat:
+  axmean: 0.6433173
+  aymean: -0.075385466
+  azmean: -0.48656255
+  axstd: 0.42580095
+  aystd: 0.27164182
+  azstd: 0.2868054
+  gxmean: 0.012728703
+  gymean: 0.0069118873
+  gzmean: 0.006540279
+  gxstd: 0.08340746
+  gystd: 0.101477236
+  gzstd: 0.062800705
+  mean: 0.017925072
+  std: 0.410926
+  acc_mean: 0.012728703
+  acc_std: 0.08340746
+
+
+model:
+  kernels: [3, 5, 7]
+  fixed_kernel_size: 5
+  in_channels: 6
+  num_classes: 3
+  planes: 24
+  linear_layer_features: 400
+  dilation: 1
+  groups: 1
+  input_dim: 512
+  num_heads: 8
+  dim_feedforward: 512
+  num_layers: 4
+  dropout_rate: 0.2
+  optimizer: adam
+  learning_rate: 0.0001
+  lambda_: 0.0001
+  alpha: 0.1
+  beta: 0.01
+  gamma: 0.99
+
+eval:
+  checkpoint_path: respiration/model_using_postcce/saved_models/sbir_november_pai_lr_0.0001_batch_32_composite_3_12_16.pt
+  device: cpu
+
+  
